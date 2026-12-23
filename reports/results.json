@@ -3,5 +3,17 @@
     "bytes": 392582231,
     "name": "accepted_2007_to_2018Q4.csv.gz",
     "sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d"
+  },
+  "row_counts": {
+    "defaults": 163277,
+    "final_rows": 1607316,
+    "last_payment_month_max": "2019-03",
+    "max_payment_identity_gap_usd": 0.01,
+    "no_issue_date": 33,
+    "policy_exceptions": 2438,
+    "raw_rows": 2260701,
+    "resolved": 1020768,
+    "term_rows": 1609754,
+    "unresolved": 586548
   }
 }

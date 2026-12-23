@@ -7,6 +7,7 @@ data:       ## Get the raw file and verify its checksum
 	uv run --group data python scripts/get_data.py
 
 audit:      ## M1: clean data and audit label maturity
+	uv run python scripts/clean.py
 	uv run python scripts/audit.py
 
 evaluate:   ## M2-M4: splits, champion vs. challenger, calibration
