@@ -18,8 +18,7 @@ Reproduce the model results: `make all` (needs [uv](https://docs.astral.sh/uv/) 
 the raw file in `data/raw/`).
 
 Extends flit.ai, a 3-person AI4ALL Ignite project (Joseph Salvador, Fenet Diriba, Lisha Nishat;
-https://github.com/a-jaa/flit). This repo was designed and built by Lisha Nishat with AI coding
-assistance.
+https://github.com/a-jaa/flit).
 
 ## Problems in the team version that this repo addresses
 
