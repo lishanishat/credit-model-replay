@@ -2601,6 +2601,76 @@
     "name": "accepted_2007_to_2018Q4.csv.gz",
     "sha256": "55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d"
   },
+  "reference_check": {
+    "corr_fico_low_default": -0.12998466605063144,
+    "corr_int_rate_grade": 0.9603617461137286,
+    "corr_loan_amnt_installment": 0.9530875102527826,
+    "fork_model_rescored_at_0_45": {
+      "auc": 0.6671769962197158,
+      "f1": 0.31452087007642565,
+      "precision": 0.34076433121019106,
+      "recall": 0.2920305676855895,
+      "threshold": 0.45
+    },
+    "fork_model_training_rows": 1115,
+    "fork_models_retrained": {
+      "lightgbm": {
+        "auc": 0.7105346360793126,
+        "f1": 0.43552378333791586,
+        "precision": 0.3499779054352629,
+        "recall": 0.5764192139737991,
+        "threshold": 0.5
+      },
+      "lightgbm_at_0_45": {
+        "auc": 0.7105346360793126,
+        "f1": 0.43456162642947904,
+        "precision": 0.32553712265433776,
+        "recall": 0.6533842794759825,
+        "threshold": 0.45
+      },
+      "lightgbm_best_f1_threshold": 0.5,
+      "logistic_regression": {
+        "auc": 0.7151604450477924,
+        "f1": 0.4397289586305278,
+        "precision": 0.3265360169491525,
+        "recall": 0.6730349344978166,
+        "threshold": 0.5
+      },
+      "random_forest": {
+        "auc": 0.7151808341529668,
+        "f1": 0.43670080601175687,
+        "precision": 0.32739663789186735,
+        "recall": 0.6555676855895196,
+        "threshold": 0.5
+      }
+    },
+    "full_file_default_rate": 0.19980728418313493,
+    "full_file_resolved": 1348099,
+    "full_file_resolved_issued_before_2014": 230706,
+    "full_grade_a_default_rate": 0.06043547214415395,
+    "full_grade_g_default_rate": 0.49667595968260775,
+    "grade_a_default_rate": 0.05924152033731655,
+    "grade_g_default_rate": 0.5234738022752764,
+    "raw_rows": 2260701,
+    "team_model_rescored": {
+      "auc": 0.7296183925424365,
+      "f1": 0.44836761414030496,
+      "precision": 0.364489510969706,
+      "recall": 0.5823900521166682,
+      "threshold": 0.55
+    },
+    "team_model_training_rows": 629004,
+    "team_split_test_rows": 269574,
+    "team_split_train_rows": 629004,
+    "team_test_best_f1_threshold": 0.55,
+    "tenth_grade_a_default_rate": 0.062234107207973746,
+    "tenth_grade_g_default_rate": 0.5542570951585977,
+    "tenth_sample_rows": 89857,
+    "their_file_default_rate": 0.20285829388211152,
+    "their_file_resolved": 898578,
+    "their_file_resolved_issued_before_2014": 0,
+    "their_file_rows": 1457392
+  },
   "row_counts": {
     "defaults": 163277,
     "defaults_without_last_pymnt_d": 1692,

@@ -30,3 +30,6 @@ test: lint  ## Lint and run the tests
 	uv run pytest
 
 all: setup data audit evaluate report test   ## backtest joins in v2
+
+check-references:  ## Test the claims in the team repo and old fork (needs both cloned alongside)
+	uv run python scripts/check_references.py ../flit-reference ../credit-risk-assistant

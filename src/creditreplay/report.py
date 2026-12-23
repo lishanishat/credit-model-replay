@@ -232,7 +232,134 @@ def _label_delay(results: dict) -> str:
     return _table(header, rows) + "\n\n" + note
 
 
+def _references(results: dict) -> str:
+    r = results["reference_check"]
+    team, fork = r["team_model_rescored"], r["fork_model_rescored_at_0_45"]
+    again = r["fork_models_retrained"]
+    lr, rf = again["logistic_regression"], again["random_forest"]
+    lgbm = again["lightgbm_at_0_45"]
+
+    def apr(s: dict) -> str:
+        return f"AUC {s['auc']:.3f}, precision {s['precision']:.3f}, recall {s['recall']:.3f}"
+
+    team_rows = [
+        [
+            '"Retrained on the full dataset"',
+            f"Used a file cut off at {r['their_file_rows']:,} of {r['raw_rows']:,} rows: "
+            f"{r['their_file_resolved']:,} of {r['full_file_resolved']:,} resolved loans, "
+            f"{r['their_file_resolved_issued_before_2014']:,} of them issued before 2014",
+            "No",
+        ],
+        [
+            'Trained on "over 89,000" loans; "89,857 resolved loans"',
+            f"The shipped model was trained on {r['team_model_training_rows']:,}. "
+            f"{r['tenth_sample_rows']:,} is the size of an earlier 10% sample",
+            "No",
+        ],
+        [
+            "LightGBM: AUC 0.711, precision 0.34, recall 0.64, F1 0.45",
+            f"The shipped model gives {apr(team)}, F1 {team['f1']:.3f}. The table is out of date",
+            "No",
+        ],
+        [
+            "Metadata file: AUC 0.7296, precision 0.3645, recall 0.5824, F1 0.4484",
+            f"Rescoring the shipped model reproduces them: AUC {team['auc']:.4f}",
+            "Yes",
+        ],
+        [
+            'Website: "validated" decision threshold of 0.55',
+            f"0.55 is the best-F1 cutoff on the test set itself "
+            f"(sweep result: {r['team_test_best_f1_threshold']:.2f}), so it was not validated "
+            "on separate data",
+            "No",
+        ],
+        ["Logistic regression: AUC 0.715, precision 0.33, recall 0.67", apr(lr), "Yes"],
+        ["Random forest: AUC 0.717, precision 0.35, recall 0.60", apr(rf), "Not reproduced"],
+        [
+            "Default rate from 5.4% (grade A) to 55.4% (grade G)",
+            f"10% sample: {_pct(r['tenth_grade_a_default_rate'])} to "
+            f"{_pct(r['tenth_grade_g_default_rate'])}. Their whole file: "
+            f"{_pct(r['grade_a_default_rate'])} to {_pct(r['grade_g_default_rate'])}",
+            "Grade G only",
+        ],
+        [
+            "Correlations 0.96 (`int_rate`, `grade`), 0.95 (`loan_amnt`, `installment`), "
+            "-0.13 (FICO, default)",
+            f"{r['corr_int_rate_grade']:.2f}, {r['corr_loan_amnt_installment']:.2f}, "
+            f"{r['corr_fico_low_default']:.2f}",
+            "Yes",
+        ],
+        [
+            "Notebooks named `01_data_cleaning` and `02_model_training`",
+            "The files are `data_cleaning` and `model_evaluation`",
+            "No",
+        ],
+        [
+            "Saved notebook outputs",
+            "The committed model outputs come from a run with a 479-row test set, so they show "
+            "none of the table's numbers",
+            "No",
+        ],
+    ]
+    fork_rows = [
+        ["2,260,701 loans", f"{r['raw_rows']:,} rows in the raw file", "Yes"],
+        [
+            "About 1.35M resolved loans, about 20% default",
+            f"{r['full_file_resolved']:,} and {_pct(r['full_file_default_rate'])} from the raw "
+            f"file. The committed notebook output shows {r['their_file_resolved']:,}",
+            "Yes, but not by the committed notebook",
+        ],
+        [
+            "Results trained on a 10% sample of about 135K loans",
+            f"The sample that reproduces the table has {r['tenth_sample_rows']:,} loans",
+            "No",
+        ],
+        [
+            "The app's LightGBM model: AUC 0.711",
+            f"The saved model file was trained on {r['fork_model_training_rows']:,} loans and "
+            f"scores AUC {fork['auc']:.3f} on the 10% sample's test split",
+            "No",
+        ],
+        [
+            "LightGBM at threshold 0.45: precision 0.34, recall 0.64, F1 0.45",
+            f"Retrained: precision {lgbm['precision']:.3f}, recall {lgbm['recall']:.3f}, "
+            f"F1 {lgbm['f1']:.3f}",
+            "Not reproduced",
+        ],
+        [
+            "Threshold 0.45 chosen as best F1",
+            f"The sweep on the retrained model picks {again['lightgbm_best_f1_threshold']:.2f}",
+            "Not reproduced",
+        ],
+        [
+            "Explains each decision with SHAP",
+            "`app.py` in the fork on GitHub has no SHAP or other explanation",
+            "No",
+        ],
+        [
+            "Adds full-dataset training, time-based validation and SHAP analysis",
+            "None is in the fork; its own roadmap lists all three as not done",
+            "No",
+        ],
+        ["About 37 leakage columns removed", "The notebook output says 37", "Yes"],
+        [
+            "The three models score within noise of each other",
+            "No interval was computed",
+            "Not shown",
+        ],  # fmt: skip
+    ]
+    header = ["Claim", "What the code shows", "Supported?"]
+    return (
+        "**Team repo ([a-jaa/flit](https://github.com/a-jaa/flit))**\n\n"
+        + _table(header, team_rows)
+        + "\n\n**My earlier fork "
+        "([lishanishat/credit-risk-assistant](https://github.com/lishanishat/credit-risk-assistant))"
+        "**\n\n" + _table(header, fork_rows)
+    )
+
+
 RENDERERS = {
+    "references": _references,
     "raw_file": _raw_file,
     "headline": _headline,
     "rows": _rows,
