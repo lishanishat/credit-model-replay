@@ -138,7 +138,7 @@ def label_delay(results: dict, path: Path) -> None:
     axes[0].set_ylim(0.5, 0.74)
     actual = delay["test_default_rate"]
     axes[1].axhline(actual, color=ORANGE, linestyle="--", label=f"Actual: {actual:.1%}")
-    axes[1].yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    axes[1].yaxis.set_major_formatter(PercentFormatter(1.0, decimals=1))
     axes[1].legend(frameon=False, fontsize=8.5)
     _finish(figure, path)
 

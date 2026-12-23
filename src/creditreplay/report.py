@@ -311,7 +311,8 @@ def _references(results: dict) -> str:
         ],
         [
             "Results trained on a 10% sample of about 135K loans",
-            f"The sample that reproduces the table has {r['tenth_sample_rows']:,} loans",
+            f"The 10% sample that reproduces the logistic regression row has "
+            f"{r['tenth_sample_rows']:,} loans; the other rows do not reproduce exactly",
             "No",
         ],
         [

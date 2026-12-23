@@ -1,8 +1,8 @@
 # Credit Risk Deployment Replay
 
-A backtest of a LendingClub loan-default model: it adds a small lift over LendingClub's own
-`sub_grade` within accepted loans, a random split flatters it only slightly, and it ranks loans
-much worse when it can learn only from outcomes that were known at the time.
+A backtest of a LendingClub loan-default model: in one 2015 test window it added a small lift over
+LendingClub's own `sub_grade` within accepted loans, a random split flattered it only slightly, and
+it scored lower when it could learn only from outcomes known at the time.
 
 ![AUC of the model and of sub_grade](reports/figures/headline_auc.png)
 
@@ -14,7 +14,7 @@ much worse when it can learn only from outcomes that were known at the time.
 | What if it could only learn from outcomes known by 2015-06? | hindsight labels 0.7029 | known labels 0.6537 | -0.0491 (no interval computed) |
 <!-- results:headline:end -->
 
-Reproduce everything: `make all` (needs [uv](https://docs.astral.sh/uv/) and a Kaggle API token, or
+Reproduce the model results: `make all` (needs [uv](https://docs.astral.sh/uv/) and a Kaggle API token, or
 the raw file in `data/raw/`).
 
 Extends flit.ai, a 3-person AI4ALL Ignite project (Joseph Salvador, Fenet Diriba, Lisha Nishat;
@@ -186,15 +186,18 @@ on only those, under three assumed delays.
 Model built as of 2015-06. Loans issued before then eventually defaulted at 13.76%; the test window at 14.71%.
 <!-- results:label_delay:end -->
 
-Ranking is worse with as-of labels than with hindsight, and worse the longer the delay. The average
-prediction swings from well above the actual rate to far below it, so calibration depends heavily
-on an assumption the data cannot confirm row by row. This is one test window and no intervals.
+With as-of labels the model ranked loans worse than with hindsight, and worse the longer the
+assumed delay. This does not isolate label timing: the as-of model also had only about a fifth as
+many training loans. Its settings were tuned with hindsight labels. The average prediction swings
+from well above the actual rate to far below it, so calibration depends heavily on an assumption
+the data cannot confirm row by row. This is one test window with no intervals.
 
 ## Limitations
 
 - **Accepted loans only.** Rejected applicants have no outcomes (survivorship bias), so nothing
   here says how a model would treat them.
-- **No reject inference.** The rejected-loans file has too few columns.
+- **No reject inference.** The rejected-loans file has only nine columns
+  and no repayment outcomes.
 - **Label dates are approximate.** There is no charge-off date; the 5-month lag is an assumption.
 - **One test window** (six months of 2015). Drift and retraining policies are not yet studied.
 - **Hindsight in M2 to M4**, as described under Method.
@@ -233,7 +236,7 @@ since the original versions were not recorded.
 |---|---|---|
 | 2,260,701 loans | 2,260,701 rows in the raw file | Yes |
 | About 1.35M resolved loans, about 20% default | 1,348,099 and 19.98% from the raw file. The committed notebook output shows 898,578 | Yes, but not by the committed notebook |
-| Results trained on a 10% sample of about 135K loans | The sample that reproduces the table has 89,857 loans | No |
+| Results trained on a 10% sample of about 135K loans | The 10% sample that reproduces the logistic regression row has 89,857 loans; the other rows do not reproduce exactly | No |
 | The app's LightGBM model: AUC 0.711 | The saved model file was trained on 1,115 loans and scores AUC 0.667 on the 10% sample's test split | No |
 | LightGBM at threshold 0.45: precision 0.34, recall 0.64, F1 0.45 | Retrained: precision 0.326, recall 0.653, F1 0.435 | Not reproduced |
 | Threshold 0.45 chosen as best F1 | The sweep on the retrained model picks 0.50 | Not reproduced |
@@ -252,7 +255,8 @@ a 0.55 cutoff, served by FastAPI with SHAP factors.
 **What my fork changed.** It rewrote the README and removed `issue_d` from the notebook's list of
 dropped columns. The notebook was not rerun. From reading the code, that change would one-hot
 encode `issue_d` as text; it does not create a time split. The app (Streamlit, 0.45 cutoff) and the
-model file are the team's, unchanged.
+model file are unchanged from the team's
+earlier version (commit `dcf89a8`).
 
 ## Run it
 
