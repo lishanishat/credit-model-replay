@@ -1,11 +1,9 @@
-"""Lisha's M2 tests. Delete the pytestmark line when you start on split.py."""
+"""Out-of-time split."""
 
 import pandas as pd
 import pytest
 
 from creditreplay.split import time_split
-
-pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="Lisha writes this in M2")
 
 ISSUED = pd.Series(
     pd.to_datetime(["2012-09", "2012-10", "2014-12", "2015-01", "2015-07"], format="%Y-%m"),
