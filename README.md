@@ -285,4 +285,3 @@ make all
 | `make evaluate` | Choose settings, then score the test window |
 | `make report` | Rebuild the tables and figures from `reports/results.json` |
 | `make test` | Lint and tests on synthetic data |
-
