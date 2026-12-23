@@ -1,0 +1,32 @@
+# The only columns a model may see. Reasons are in docs/FEATURES.md.
+
+# Produced by LendingClub's own risk model. Removed for the M3 challenger.
+lendingclub_outputs:
+  - grade
+  - sub_grade
+  - int_rate
+  - installment
+
+# Facts about the borrower and the request, known at application time.
+borrower:
+  - loan_amnt
+  - annual_inc
+  - dti
+  - fico_range_low
+  - fico_range_high
+  - revol_util
+  - revol_bal
+  - open_acc
+  - total_acc
+  - pub_rec
+  - emp_length
+  - delinq_2yrs
+  - inq_last_6mths
+  - mort_acc
+  - pub_rec_bankruptcies
+  - total_rev_hi_lim
+  - avg_cur_bal
+  - bc_util
+  - pct_tl_nvr_dlq
+  - num_actv_bc_tl
+  - num_actv_rev_tl

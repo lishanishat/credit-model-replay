@@ -1,0 +1,28 @@
+# Every date, seed and rule lives here so that results can be reproduced.
+# Months are written YYYY-MM and both ends of a window are included.
+seed: 26
+
+data:
+  raw_file: data/raw/accepted_2007_to_2018Q4.csv.gz
+  processed_dir: data/processed
+  kaggle_dataset: wordsforthewise/lending-club
+  sha256: 55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d
+  snapshot_month: "2019-03"   # latest last_pymnt_d in the file (to be re-checked in M1)
+  term_months: 36
+
+labels:
+  chargeoff_lag_months: 5
+  sensitivity_lags: [0, 5, 8]
+
+# Provisional until the M1 audit confirms the boundaries.
+splits:
+  train: ["2012-10", "2014-12"]
+  valid: ["2015-01", "2015-06"]   # half A calibrates, half B picks the cutoff
+  test: ["2015-07", "2015-12"]
+
+# Last part of train, used only to pick hyperparameters.
+tune_window: ["2014-07", "2014-12"]
+
+bootstrap:
+  n_resamples: 1000
+  confidence: 0.95
