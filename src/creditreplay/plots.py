@@ -31,15 +31,14 @@ def _clean(axes) -> None:
 
 
 def headline(results: dict, path: Path) -> None:
-    """Test AUC with 95% intervals: the split comparison and champion vs challenger."""
-    split, champion = results["m2_split"], results["m3_champion"]["models"]
+    """Champion vs challenger: AUC on the same test loans, with 95% intervals."""
+    champion = results["m3_champion"]["models"]
     rows = [
-        ("Random split (flattering)", split["random_split"]["auc"], ORANGE),
         ("Out-of-time: model with LendingClub features", champion["with_lendingclub"]["auc"], BLUE),
         ("Out-of-time: LendingClub sub_grade alone", champion["sub_grade"]["auc"], GREY),
         ("Out-of-time: model without them", champion["without_lendingclub"]["auc"], GREEN),
     ]
-    figure, axes = plt.subplots(figsize=(9, 3.6))
+    figure, axes = plt.subplots(figsize=(9, 3.0))
     for y, (_, auc, colour) in enumerate(rows):
         error = [[auc["value"] - auc["low"]], [auc["high"] - auc["value"]]]
         axes.errorbar(auc["value"], y, xerr=error, fmt="o", color=colour, capsize=4, markersize=7)
@@ -55,7 +54,7 @@ def headline(results: dict, path: Path) -> None:
     axes.set_ylim(len(rows) - 0.5, -0.7)
     _clean(axes)
     axes.set_xlabel("AUC with 95% bootstrap interval (axis does not start at 0.5)")
-    axes.set_title("Ranking quality, loans issued July to December 2015", loc="left")
+    axes.set_title("Same test loans (issued July to December 2015), matured labels", loc="left")
     _finish(figure, path)
 
 
@@ -77,7 +76,14 @@ def approval(results: dict, path: Path) -> None:
         ax.set_xlabel("Share of loans approved")
         ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
         ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=1))
-    axes[0].legend(frameon=False, fontsize=8.5)
+    figure.legend(
+        *axes[0].get_legend_handles_labels(),
+        loc="lower center",
+        ncols=4,
+        frameon=False,
+        fontsize=8.5,
+        bbox_to_anchor=(0.5, -0.05),
+    )
     _finish(figure, path)
 
 
@@ -107,7 +113,38 @@ def reliability(results: dict, path: Path) -> None:
     _finish(figure, path)
 
 
+def label_delay(results: dict, path: Path) -> None:
+    delay = results["label_delay"]
+    rows = [("Hindsight\n(all labels)", delay["matured_reference"])]
+    rows += [(f"As of {delay['as_of']}\n{lag}-month lag", v)
+             for lag, v in delay["by_lag_months"].items()]  # fmt: skip
+    names = [name for name, _ in rows]
+    colours = [GREY, BLUE, BLUE, BLUE]
+    figure, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    for ax, key, title in zip(
+        axes,
+        ("test_auc", "test_mean_predicted"),
+        ("Test AUC (axis starts at 0.5)", "Average predicted default rate on test loans"),
+        strict=True,
+    ):
+        values = [v[key] for _, v in rows]
+        ax.bar(names, values, color=colours, width=0.6)
+        _clean(ax)
+        ax.set_title(title, loc="left", fontsize=10.5)
+        for i, value in enumerate(values):
+            text = f"{value:.4f}" if key == "test_auc" else f"{value:.1%}"
+            ax.annotate(text, (i, value), ha="center", va="bottom", fontsize=9)
+        ax.tick_params(axis="x", labelsize=8.5)
+    axes[0].set_ylim(0.5, 0.74)
+    actual = delay["test_default_rate"]
+    axes[1].axhline(actual, color=ORANGE, linestyle="--", label=f"Actual: {actual:.1%}")
+    axes[1].yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    axes[1].legend(frameon=False, fontsize=8.5)
+    _finish(figure, path)
+
+
 def plot_all(results: dict, folder: Path) -> None:
     headline(results, folder / "headline_auc.png")
     approval(results, folder / "approval_rates.png")
     reliability(results, folder / "reliability.png")
+    label_delay(results, folder / "label_delay.png")

@@ -47,28 +47,28 @@ def _points(x: dict) -> str:
 def _headline(results: dict) -> str:
     split = results["m2_split"]["same_loans"]
     champion = results["m3_champion"]
-    cutoffs = results["m4_calibration"]["cutoffs_on_test"]
+    delay = results["label_delay"]
+    hindsight, as_of = delay["matured_reference"], delay["by_lag_months"]["5"]
     return _table(
-        ["Question", "Baseline", "Result", "Difference (95% interval)"],
+        ["Question (AUC on 2015 H2 loans)", "Baseline", "Result", "Difference (95% interval)"],
         [
             [
-                "Does a random split flatter the model? (AUC, same loans)",
-                f"random split {split['random_split_auc']:.4f}",
-                f"out-of-time {split['out_of_time_auc']:.4f}",
-                f"random minus out-of-time {_signed(split['difference'])}",
-            ],
-            [
-                "Does the model add lift over `sub_grade`? (AUC, out-of-time)",
+                "Does the model add lift over `sub_grade` within accepted loans?",
                 f"`sub_grade` {champion['models']['sub_grade']['auc']['value']:.4f}",
                 f"model {champion['models']['with_lendingclub']['auc']['value']:.4f}",
                 _signed(champion["auc_differences"]["with_lendingclub_minus_sub_grade"]),
             ],
             [
-                "Does the money-based cutoff pay? (net return per dollar)",
-                f"approve everyone {_pct(cutoffs['approve_all']['net_return'])}",
-                f"cutoff {_pct(cutoffs['profit']['net_return'])}, "
-                f"approving {_pct(cutoffs['profit']['approval_rate'])}",
-                f"{_points(results['m4_calibration']['return_minus_approve_all'])}",
+                "How much does a random split flatter it? (same loans for both)",
+                f"out-of-time {split['out_of_time_auc']:.4f}",
+                f"random split {split['random_split_auc']:.4f}",
+                _signed(split["difference"]),
+            ],
+            [
+                f"What if it could only learn from outcomes known by {delay['as_of']}?",
+                f"hindsight labels {hindsight['test_auc']:.4f}",
+                f"known labels {as_of['test_auc']:.4f}",
+                f"{as_of['test_auc'] - hindsight['test_auc']:+.4f} (no interval computed)",
             ],
         ],
     )
