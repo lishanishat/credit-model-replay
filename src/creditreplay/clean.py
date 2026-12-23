@@ -80,6 +80,9 @@ def clean(chunks, term_months: int = 36) -> tuple[pd.DataFrame, dict]:
     counts["resolved"] = int(loans["default"].notna().sum())
     counts["unresolved"] = int(loans["default"].isna().sum())
     counts["defaults"] = int((loans["default"] == 1).sum())
+    no_payment = loans["last_pymnt_d"].isna()
+    counts["defaults_without_last_pymnt_d"] = int((no_payment & (loans["default"] == 1)).sum())
+    counts["paid_without_last_pymnt_d"] = int((no_payment & (loans["default"] == 0)).sum())
     return loans, counts
 
 

@@ -39,6 +39,7 @@ def test_counts_reconcile_and_values_convert():
     assert counts["term_rows"] == counts["policy_exceptions"] + counts["final_rows"] == 5
     assert counts["resolved"] + counts["unresolved"] == counts["final_rows"] == 4
     assert loans["default"].tolist() == [0, 1, pd.NA, 1]
+    assert counts["defaults_without_last_pymnt_d"] == counts["paid_without_last_pymnt_d"] == 0
     assert loans.loc[0, ["grade", "sub_grade", "emp_length", "int_rate"]].tolist() == [
         2,
         8,

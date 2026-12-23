@@ -7,7 +7,7 @@ data:
   processed_dir: data/processed
   kaggle_dataset: wordsforthewise/lending-club
   sha256: 55c16f75120f897683f02e7aabcf080d0e4a20c4832feb1d592cfa941bd62a2d
-  snapshot_month: "2019-03"   # latest last_pymnt_d in the file (to be re-checked in M1)
+  snapshot_month: "2019-03"   # latest last_pymnt_d in the file (see row_counts)
   term_months: 36
 
 labels:
