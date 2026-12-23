@@ -21,6 +21,16 @@ Extends flit.ai, a 3-person AI4ALL Ignite project (Joseph Salvador, Fenet Diriba
 https://github.com/a-jaa/flit). This repo was designed and built by Lisha Nishat with AI coding
 assistance.
 
+## Problems in the team version that this repo addresses
+
+| Team version | This repo |
+|---|---|
+| Cutoff 0.55 was picked on the test set, so its test metrics are optimistic | Cutoffs are chosen on validation loans and locked before testing |
+| Trained with `scale_pos_weight`, yet its output is shown as a probability | Unweighted model, calibrated on separate loans |
+| Random stratified split; `issue_d` was dropped, so no out-of-time test | Split by issue month |
+| Medians were computed on the whole dataset before splitting | No imputation; LightGBM handles missing values |
+| Features include `grade`, `sub_grade`, `int_rate` and `installment` | Tested with and without them, against `sub_grade` alone |
+
 ## Method
 
 - **Loans:** 36-month LendingClub loans. Label 1 if charged off or default, 0 if fully paid.
@@ -92,6 +102,11 @@ small amount.
 | With minus without | +0.0257 (+0.0235 to +0.0278) |
 | Without them minus `sub_grade` | -0.0077 (-0.0113 to -0.0043) |
 <!-- results:models:end -->
+
+**Net return per dollar** is (`total_pymnt` - `collection_recovery_fee` - `funded_amnt`) /
+`funded_amnt`, summed over the approved loans. It ignores the time value of money and LendingClub's
+investor fee. **Ties:** at a fixed approval rate, loans with the same score (such as one sub-grade)
+are ordered at random with a fixed seed.
 
 With `grade`, `sub_grade`, `int_rate` and `installment`, the model ranks loans better than
 `sub_grade` alone. Without them it ranks **worse** than `sub_grade`: the borrower fields on their
