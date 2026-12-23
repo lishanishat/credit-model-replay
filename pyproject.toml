@@ -30,6 +30,7 @@ select = ["E", "F", "I", "B", "UP", "NPY", "PD"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 addopts = "-ra --strict-markers"
 xfail_strict = true
 

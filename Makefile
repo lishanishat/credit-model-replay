@@ -1,3 +1,6 @@
+# Find the package even if the editable-install file is skipped (macOS can mark it hidden).
+export PYTHONPATH := src
+
 .PHONY: setup data audit evaluate backtest report test lint all
 
 setup:      ## Install the exact locked environment
