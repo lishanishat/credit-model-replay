@@ -1,0 +1,13 @@
+# Data and credentials never enter Git
+data/
+.env
+.env.*
+kaggle.json
+.kaggle/
+
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
