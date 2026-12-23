@@ -2596,6 +2596,570 @@
     },
     "definition": "default month = last_pymnt_d (issue_d if missing); curve[i] is the cumulative default rate at i months on book, over all loans issued that year"
   },
+  "label_delay": {
+    "as_of": "2015-06",
+    "by_lag_months": {
+      "0": {
+        "share_of_issued_loans_usable": 0.21199657111919873,
+        "test_auc": 0.6826014539521552,
+        "test_brier": 0.12246789021100021,
+        "test_mean_predicted": 0.1931699604490764,
+        "train_default_rate": 0.21413116731103465,
+        "train_rows": 84579
+      },
+      "5": {
+        "share_of_issued_loans_usable": 0.19545623163994746,
+        "test_auc": 0.6537397521885148,
+        "test_brier": 0.12501235101221442,
+        "test_mean_predicted": 0.08059103829744935,
+        "train_default_rate": 0.14762759681969737,
+        "train_rows": 77980
+      },
+      "8": {
+        "share_of_issued_loans_usable": 0.18837037928234127,
+        "test_auc": 0.6327658815078018,
+        "test_brier": 0.13277465635394248,
+        "test_mean_predicted": 0.04440113365235382,
+        "train_default_rate": 0.11556424893217836,
+        "train_rows": 75153
+      }
+    },
+    "eventual_default_rate_of_those": 0.13763431696673625,
+    "loans_issued_before_as_of": 398964,
+    "matured_reference": {
+      "share_of_issued_loans_usable": 0.9999974935081862,
+      "test_auc": 0.7028860192070212,
+      "test_brier": 0.11735751534778495,
+      "test_mean_predicted": 0.13393898464130705,
+      "train_default_rate": 0.13763431696673625,
+      "train_rows": 398963
+    },
+    "note": "Hyperparameters were tuned on matured labels.",
+    "test_default_rate": 0.14708819250967725
+  },
+  "m2_split": {
+    "out_of_time_matured_labels": {
+      "auc": {
+        "high": 0.7025449738887637,
+        "low": 0.6959150895166878,
+        "value": 0.6993497193770195
+      },
+      "brier": {
+        "high": 0.11935097869602307,
+        "low": 0.11674956461580542,
+        "value": 0.11806917597502652
+      },
+      "default_rate": 0.14708819250967725,
+      "gini": {
+        "high": 0.4050899477775275,
+        "low": 0.3918301790333755,
+        "value": 0.398699438754039
+      },
+      "ks": {
+        "high": 0.29635434725231047,
+        "low": 0.2841795192786786,
+        "value": 0.28939377504471425
+      },
+      "log_loss": {
+        "high": 0.3910996688183441,
+        "low": 0.38425639870389133,
+        "value": 0.38769763267942486
+      },
+      "n_loans": 162236,
+      "pr_auc": {
+        "high": 0.2809515812415458,
+        "low": 0.27096670514497884,
+        "value": 0.27610962113875176
+      }
+    },
+    "random_split": {
+      "auc": {
+        "high": 0.6956253560810457,
+        "low": 0.6890363065447265,
+        "value": 0.6924473183314536
+      },
+      "brier": {
+        "high": 0.11485562763331311,
+        "low": 0.11271036182783638,
+        "value": 0.11375595957323965
+      },
+      "default_rate": 0.14036588263245425,
+      "gini": {
+        "high": 0.39125071216209134,
+        "low": 0.3780726130894529,
+        "value": 0.38489463666290713
+      },
+      "ks": {
+        "high": 0.2898831263805251,
+        "low": 0.2781710207990931,
+        "value": 0.2833663775218694
+      },
+      "log_loss": {
+        "high": 0.3800683023375705,
+        "low": 0.37422476591264897,
+        "value": 0.3770302087745641
+      },
+      "n_loans": 168360,
+      "pr_auc": {
+        "high": 0.2615041436878477,
+        "low": 0.25259952586542256,
+        "value": 0.25711499942071014
+      }
+    },
+    "same_loans": {
+      "difference": {
+        "high": 0.006223341108867217,
+        "low": 0.003138026300682195,
+        "value": 0.00462764278600869
+      },
+      "n_loans": 48805,
+      "out_of_time_auc": 0.6992621612001769,
+      "random_split_auc": 0.7038898039861856
+    },
+    "training_loans_each": 278173
+  },
+  "m3_champion": {
+    "approval": [
+      {
+        "default_rate": 0.14708819250967725,
+        "funded_amnt": 2079832925.0,
+        "n_loans": 162236,
+        "net_return": 0.06163553331351509,
+        "policy": "approve_all",
+        "share_of_loans": 1.0
+      },
+      {
+        "default_rate": 0.09193359495387397,
+        "funded_amnt": 1296491000.0,
+        "n_loans": 97342,
+        "net_return": 0.06938235160822072,
+        "policy": "sub_grade",
+        "share_of_loans": 0.6000024655440223
+      },
+      {
+        "default_rate": 0.10448641747017126,
+        "funded_amnt": 1485559900.0,
+        "n_loans": 113565,
+        "net_return": 0.06844452156941334,
+        "policy": "sub_grade",
+        "share_of_loans": 0.6999987672279888
+      },
+      {
+        "default_rate": 0.11693594988789496,
+        "funded_amnt": 1685743350.0,
+        "n_loans": 129789,
+        "net_return": 0.06736356921988287,
+        "policy": "sub_grade",
+        "share_of_loans": 0.8000012327720112
+      },
+      {
+        "default_rate": 0.12954414705640632,
+        "funded_amnt": 1882203875.0,
+        "n_loans": 146012,
+        "net_return": 0.06581422797310021,
+        "policy": "sub_grade",
+        "share_of_loans": 0.8999975344559777
+      },
+      {
+        "default_rate": 0.08694088882496764,
+        "funded_amnt": 1299570300.0,
+        "n_loans": 97342,
+        "net_return": 0.07304944777468139,
+        "policy": "with_lendingclub",
+        "share_of_loans": 0.6000024655440223
+      },
+      {
+        "default_rate": 0.0986307401047858,
+        "funded_amnt": 1492893500.0,
+        "n_loans": 113565,
+        "net_return": 0.07243600218262418,
+        "policy": "with_lendingclub",
+        "share_of_loans": 0.6999987672279888
+      },
+      {
+        "default_rate": 0.11202027906833399,
+        "funded_amnt": 1684071425.0,
+        "n_loans": 129789,
+        "net_return": 0.07050830969251964,
+        "policy": "with_lendingclub",
+        "share_of_loans": 0.8000012327720112
+      },
+      {
+        "default_rate": 0.12710599128838726,
+        "funded_amnt": 1876504575.0,
+        "n_loans": 146012,
+        "net_return": 0.06734244040712484,
+        "policy": "with_lendingclub",
+        "share_of_loans": 0.8999975344559777
+      },
+      {
+        "default_rate": 0.09505660454891003,
+        "funded_amnt": 1316398825.0,
+        "n_loans": 97342,
+        "net_return": 0.07307161357630279,
+        "policy": "without_lendingclub",
+        "share_of_loans": 0.6000024655440223
+      },
+      {
+        "default_rate": 0.1059129133095584,
+        "funded_amnt": 1509633075.0,
+        "n_loans": 113565,
+        "net_return": 0.07165124318120852,
+        "policy": "without_lendingclub",
+        "share_of_loans": 0.6999987672279888
+      },
+      {
+        "default_rate": 0.1173828290533096,
+        "funded_amnt": 1700005675.0,
+        "n_loans": 129789,
+        "net_return": 0.06945727485611056,
+        "policy": "without_lendingclub",
+        "share_of_loans": 0.8000012327720112
+      },
+      {
+        "default_rate": 0.13009889598115223,
+        "funded_amnt": 1887400275.0,
+        "n_loans": 146012,
+        "net_return": 0.0665269706936923,
+        "policy": "without_lendingclub",
+        "share_of_loans": 0.8999975344559777
+      }
+    ],
+    "auc_differences": {
+      "with_lendingclub_minus_sub_grade": {
+        "high": 0.01991129951543263,
+        "low": 0.015806457581541766,
+        "value": 0.01791340986562795
+      },
+      "with_lendingclub_minus_without_lendingclub": {
+        "high": 0.02781185146259794,
+        "low": 0.023549199269858653,
+        "value": 0.025652172577750654
+      },
+      "without_lendingclub_minus_sub_grade": {
+        "high": -0.0043160190861439,
+        "low": -0.011338802662591551,
+        "value": -0.007738762712122704
+      }
+    },
+    "labels": "Outcomes as known at the 2019-03 snapshot, including ones not yet known when the test period began. An upper bound, not what could have been built at the time.",
+    "models": {
+      "sub_grade": {
+        "auc": {
+          "high": 0.6848532424263204,
+          "low": 0.6778456029824119,
+          "value": 0.6814363095113916
+        },
+        "gini": 0.3628726190227831,
+        "ks": 0.2664862541933321
+      },
+      "with_lendingclub": {
+        "auc": {
+          "high": 0.7025449738887637,
+          "low": 0.6959150895166878,
+          "value": 0.6993497193770195
+        },
+        "gini": 0.398699438754039,
+        "ks": 0.28939377504471425
+      },
+      "without_lendingclub": {
+        "auc": {
+          "high": 0.6771489207177663,
+          "low": 0.6701214702830759,
+          "value": 0.673697546799269
+        },
+        "gini": 0.34739509359853793,
+        "ks": 0.25211047517127005
+      }
+    },
+    "swap_sets": {
+      "with_lendingclub": [
+        {
+          "default_rate": 0.10465410502521887,
+          "funded_amnt": 1560011675.0,
+          "group": "approved_by_both",
+          "n_loans": 118562,
+          "net_return": 0.07007352322219787,
+          "share_of_loans": 0.7307995759264282
+        },
+        {
+          "default_rate": 0.1898102787921974,
+          "funded_amnt": 124059750.0,
+          "group": "swapped_in",
+          "n_loans": 11227,
+          "net_return": 0.07597561048777346,
+          "share_of_loans": 0.06920165684558298
+        },
+        {
+          "default_rate": 0.2466375701434043,
+          "funded_amnt": 125731675.0,
+          "group": "swapped_out",
+          "n_loans": 11227,
+          "net_return": 0.03373990292955157,
+          "share_of_loans": 0.06920165684558298
+        },
+        {
+          "default_rate": 0.3089066918001885,
+          "funded_amnt": 270029825.0,
+          "group": "rejected_by_both",
+          "n_loans": 21220,
+          "net_return": 0.019288267314509614,
+          "share_of_loans": 0.13079711038240588
+        }
+      ],
+      "without_lendingclub": [
+        {
+          "default_rate": 0.10090373561934048,
+          "funded_amnt": 1482261900.0,
+          "group": "approved_by_both",
+          "n_loans": 111869,
+          "net_return": 0.07116533513884624,
+          "share_of_loans": 0.6895448605734855
+        },
+        {
+          "default_rate": 0.22025669642857143,
+          "funded_amnt": 217743775.0,
+          "group": "swapped_in",
+          "n_loans": 17920,
+          "net_return": 0.05782988077789949,
+          "share_of_loans": 0.11045637219852561
+        },
+        {
+          "default_rate": 0.21702008928571428,
+          "funded_amnt": 203481450.0,
+          "group": "swapped_out",
+          "n_loans": 17920,
+          "net_return": 0.03966958151536291,
+          "share_of_loans": 0.11045637219852561
+        },
+        {
+          "default_rate": 0.326220141804915,
+          "funded_amnt": 176345800.0,
+          "group": "rejected_by_both",
+          "n_loans": 14527,
+          "net_return": 0.011578535708369761,
+          "share_of_loans": 0.08954239502946325
+        }
+      ]
+    }
+  },
+  "m4_calibration": {
+    "actual_default_rate": 0.14708819250967725,
+    "cutoffs_on_test": {
+      "approve_all": {
+        "approval_rate": 1.0,
+        "cutoff": 1.0,
+        "default_rate": 0.14708819250967725,
+        "n_approved": 162236,
+        "net_return": 0.06163553331351509
+      },
+      "f1": {
+        "approval_rate": 0.6865245691461821,
+        "cutoff": 0.175,
+        "default_rate": 0.097136803167563,
+        "n_approved": 111379,
+        "net_return": 0.07246513601753761
+      },
+      "max_return": {
+        "approval_rate": 0.7333822332897754,
+        "cutoff": 0.19,
+        "default_rate": 0.10286516334540809,
+        "n_approved": 118981,
+        "net_return": 0.07190944707927423
+      }
+    },
+    "labels": "Outcomes as known at the 2019-03 snapshot, including ones not yet known when the test period began. An upper bound, not what could have been built at the time.",
+    "mean_predicted": {
+      "chosen": 0.14321900655262282,
+      "unweighted_uncalibrated": 0.12505554745741362,
+      "weighted_uncalibrated": 0.4419879808717074
+    },
+    "method": "unweighted_platt",
+    "reliability": {
+      "chosen": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 59553,
+          "mean_predicted": 0.06194769611589558,
+          "observed_rate": 0.06018168690074387
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 64020,
+          "mean_predicted": 0.1447825961246058,
+          "observed_rate": 0.15031240237425805
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 29806,
+          "mean_predicted": 0.24230864453453957,
+          "observed_rate": 0.24998322485405622
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 7987,
+          "mean_predicted": 0.3354448290163792,
+          "observed_rate": 0.3496932515337423
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 838,
+          "mean_predicted": 0.42809819508807856,
+          "observed_rate": 0.4677804295942721
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 31,
+          "mean_predicted": 0.5265848488871403,
+          "observed_rate": 0.6129032258064516
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 1,
+          "mean_predicted": 0.6060702345137627,
+          "observed_rate": 1.0
+        }
+      ],
+      "unweighted_uncalibrated": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 71901,
+          "mean_predicted": 0.060509710553212956,
+          "observed_rate": 0.06844132904966552
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 63069,
+          "mean_predicted": 0.14312607025753424,
+          "observed_rate": 0.17111417653680888
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 23217,
+          "mean_predicted": 0.23898200786058335,
+          "observed_rate": 0.2810871344273593
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 3841,
+          "mean_predicted": 0.33147533887926506,
+          "observed_rate": 0.39416818536839365
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 202,
+          "mean_predicted": 0.4268767660339295,
+          "observed_rate": 0.5198019801980198
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 6,
+          "mean_predicted": 0.5189689781023102,
+          "observed_rate": 0.8333333333333334
+        }
+      ],
+      "weighted_uncalibrated": [
+        {
+          "bin_high": 0.1,
+          "bin_low": 0.0,
+          "count": 1712,
+          "mean_predicted": 0.08491255203312953,
+          "observed_rate": 0.014602803738317757
+        },
+        {
+          "bin_high": 0.2,
+          "bin_low": 0.1,
+          "count": 14395,
+          "mean_predicted": 0.15431445389748177,
+          "observed_rate": 0.029454671761028135
+        },
+        {
+          "bin_high": 0.3,
+          "bin_low": 0.2,
+          "count": 20065,
+          "mean_predicted": 0.25286216450138405,
+          "observed_rate": 0.05726389234986295
+        },
+        {
+          "bin_high": 0.4,
+          "bin_low": 0.3,
+          "count": 28625,
+          "mean_predicted": 0.3516404878948955,
+          "observed_rate": 0.08719650655021834
+        },
+        {
+          "bin_high": 0.5,
+          "bin_low": 0.4,
+          "count": 32660,
+          "mean_predicted": 0.4503952289779402,
+          "observed_rate": 0.13401714635639927
+        },
+        {
+          "bin_high": 0.6,
+          "bin_low": 0.5,
+          "count": 31404,
+          "mean_predicted": 0.5493334048577151,
+          "observed_rate": 0.18621831613807158
+        },
+        {
+          "bin_high": 0.7,
+          "bin_low": 0.6,
+          "count": 25494,
+          "mean_predicted": 0.6457677184775706,
+          "observed_rate": 0.2600219659527732
+        },
+        {
+          "bin_high": 0.8,
+          "bin_low": 0.7,
+          "count": 7735,
+          "mean_predicted": 0.7313667282237194,
+          "observed_rate": 0.3663865546218487
+        },
+        {
+          "bin_high": 0.9,
+          "bin_low": 0.8,
+          "count": 146,
+          "mean_predicted": 0.8133468000468007,
+          "observed_rate": 0.5547945205479452
+        }
+      ]
+    },
+    "return_minus_approve_all": {
+      "high": 0.011201646652177606,
+      "low": 0.009398657102663632,
+      "value": 0.01027391376575914
+    },
+    "scores": {
+      "chosen": {
+        "brier": 0.11740405502545366,
+        "ece": 0.005165706418480342,
+        "log_loss": 0.38549046539082704
+      },
+      "unweighted_uncalibrated": {
+        "brier": 0.11806917597502652,
+        "ece": 0.022032645052263725,
+        "log_loss": 0.38769763267942486
+      },
+      "weighted_uncalibrated": {
+        "brier": 0.21153135249441374,
+        "ece": 0.29489978836203024,
+        "log_loss": 0.6073543319713625
+      }
+    }
+  },
   "raw_file": {
     "bytes": 392582231,
     "name": "accepted_2007_to_2018Q4.csv.gz",
@@ -2881,5 +3445,9 @@
         }
       ]
     }
+  },
+  "test_window": {
+    "issued": 162382,
+    "unresolved_dropped": 146
   }
 }
