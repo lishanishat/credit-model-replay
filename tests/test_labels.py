@@ -1,11 +1,8 @@
-"""Lisha's M1 tests. Delete the pytestmark line when you start on labels.py."""
+"""Label dates and the as-of filter."""
 
 import pandas as pd
-import pytest
 
 from creditreplay.labels import known_as_of, label_available_date
-
-pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="Lisha writes this in M1")
 
 
 def months(*values):
