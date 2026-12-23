@@ -1,11 +1,9 @@
-"""Lisha's M4 tests. Delete the pytestmark line when you start on cutoff.py."""
+"""Tests for cutoff.py."""
 
 import numpy as np
 import pytest
 
 from creditreplay.cutoff import choose_cutoff
-
-pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="Lisha writes this in M4")
 
 
 def pick(probs, gain, funded, candidates, min_rate):

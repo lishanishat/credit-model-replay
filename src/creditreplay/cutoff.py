@@ -1,4 +1,4 @@
-"""Choose the approve/reject cutoff by money, not F1. (written by Lisha, M4)"""
+"""Choose the approve/reject cutoff by money, not F1."""
 
 import numpy as np
 
@@ -18,4 +18,14 @@ def choose_cutoff(
     "best" cutoff could approve a handful of lucky loans. On a tie, take the higher cutoff.
     Raise ValueError if no candidate qualifies.
     """
-    raise NotImplementedError("Lisha writes this in M4")
+    best_return, best_cutoff = -np.inf, None
+    for cutoff in np.sort(candidates):
+        approved = prob_default <= cutoff
+        if not approved.any() or approved.mean() < min_approval_rate:
+            continue
+        net_return = net_gain[approved].sum() / funded_amnt[approved].sum()
+        if net_return >= best_return:  # ascending order, so a tie moves to the higher cutoff
+            best_return, best_cutoff = net_return, float(cutoff)
+    if best_cutoff is None:
+        raise ValueError("no cutoff approves enough loans")
+    return best_cutoff

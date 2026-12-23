@@ -66,6 +66,7 @@ def clean(chunks, term_months: int = 36) -> tuple[pd.DataFrame, dict]:
     """Return the cleaned loans and the row counts at every step."""
     counts = dict.fromkeys(["raw_rows", "no_issue_date", "term_rows", "policy_exceptions"], 0)
     kept = []
+    last_exception = pd.NaT
     for chunk in chunks:
         counts["raw_rows"] += len(chunk)
         dated = chunk[chunk["issue_d"].notna()]
@@ -74,8 +75,14 @@ def clean(chunks, term_months: int = 36) -> tuple[pd.DataFrame, dict]:
         counts["term_rows"] += len(term)
         exception = term["loan_status"].str.startswith(POLICY_PREFIX).fillna(False)
         counts["policy_exceptions"] += int(exception.sum())
+        if exception.any():
+            newest = _month(term.loc[exception, "issue_d"]).max()
+            last_exception = newest if pd.isna(last_exception) else max(last_exception, newest)
         kept.append(convert(term[~exception]))
     loans = pd.concat(kept, ignore_index=True)
+    counts["last_policy_exception_issue_month"] = (
+        None if pd.isna(last_exception) else last_exception.strftime("%Y-%m")
+    )
     counts["final_rows"] = len(loans)
     counts["resolved"] = int(loans["default"].notna().sum())
     counts["unresolved"] = int(loans["default"].isna().sum())

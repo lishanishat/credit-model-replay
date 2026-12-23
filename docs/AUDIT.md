@@ -76,8 +76,10 @@ sample. Which loans are in it depends on the cohort's age, not only on how risky
 - 2018-12: the resolved-only rate is 1.1%. Hardly any loan has had time to be charged off.
 
 A model trained this way mixes "how old was the loan when we looked" into "how risky is the
-borrower". The fix used in this project is to train only on outcomes that were actually known at
-the date the model would have been built.
+borrower". Training only on outcomes known at the date the model would have been built stops the
+model from seeing the future, but it does **not** remove this bias: young cohorts still contribute
+only their early finishers. The label-delay results measure how large the effect is, by comparing
+the training default rate with the rate those same loans eventually reached.
 
 We cannot measure the exact size of the bias for unfinished months, because their true rate has
 not happened yet. The chart shows the possible range instead of guessing.

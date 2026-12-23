@@ -2606,6 +2606,7 @@
     "defaults_without_last_pymnt_d": 1692,
     "final_rows": 1607316,
     "last_payment_month_max": "2019-03",
+    "last_policy_exception_issue_month": "2010-12",
     "max_payment_identity_gap_usd": 0.01,
     "no_issue_date": 33,
     "paid_without_last_pymnt_d": 0,
@@ -2614,5 +2615,201 @@
     "resolved": 1020768,
     "term_rows": 1609754,
     "unresolved": 586548
+  },
+  "selection": {
+    "calibration_method": "unweighted_platt",
+    "calibration_on_half_a": {
+      "unweighted": {
+        "brier": 0.12115267187546135,
+        "ece": 0.01906196122832608,
+        "log_loss": 0.39619806803599145
+      },
+      "unweighted_isotonic": {
+        "brier": 0.12081996744193975,
+        "ece": 0.0012327834844079687,
+        "log_loss": 0.396507833734524
+      },
+      "unweighted_platt": {
+        "brier": 0.12070544236281078,
+        "ece": 0.001487363282330439,
+        "log_loss": 0.39459863640681525
+      },
+      "weighted_isotonic": {
+        "brier": 0.120835853733476,
+        "ece": 0.0009370196644478889,
+        "log_loss": 0.39651511726253275
+      },
+      "weighted_platt": {
+        "brier": 0.12075163211711189,
+        "ece": 0.0009038848348905524,
+        "log_loss": 0.3946994043422975
+      }
+    },
+    "cutoffs_on_half_b": {
+      "approve_all": {
+        "approval_rate": 1.0,
+        "cutoff": 1.0,
+        "default_rate": 0.15132047354913486,
+        "n_approved": 60395,
+        "net_return": 0.06664317392937262
+      },
+      "f1": {
+        "approval_rate": 0.6480337776305986,
+        "cutoff": 0.175,
+        "default_rate": 0.09678573253615412,
+        "n_approved": 39138,
+        "net_return": 0.07644388448963005
+      },
+      "max_return": {
+        "approval_rate": 0.6961337859094295,
+        "cutoff": 0.19,
+        "default_rate": 0.10227624099136598,
+        "n_approved": 42043,
+        "net_return": 0.07667752569094854
+      }
+    },
+    "f1_cutoff": 0.175,
+    "params": {
+      "with_lendingclub": {
+        "learning_rate": 0.02,
+        "min_child_samples": 200,
+        "n_estimators": 600,
+        "num_leaves": 15
+      },
+      "without_lendingclub": {
+        "learning_rate": 0.02,
+        "min_child_samples": 200,
+        "n_estimators": 600,
+        "num_leaves": 15
+      }
+    },
+    "return_cutoff": 0.19,
+    "rows": {
+      "calibration_half": 60395,
+      "cutoff_half": 60395,
+      "fit_before_tune": 187558,
+      "train": 278173,
+      "tune": 90615,
+      "valid": 120790
+    },
+    "scale_pos_weight": 6.591643469242945,
+    "tuning": {
+      "with_lendingclub": [
+        {
+          "auc": 0.6870882893320697,
+          "learning_rate": 0.02,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 15
+        },
+        {
+          "auc": 0.6873410241839619,
+          "learning_rate": 0.02,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 31
+        },
+        {
+          "auc": 0.687542164307974,
+          "learning_rate": 0.02,
+          "min_child_samples": 200,
+          "n_estimators": 600,
+          "num_leaves": 15
+        },
+        {
+          "auc": 0.6866511758658357,
+          "learning_rate": 0.02,
+          "min_child_samples": 200,
+          "n_estimators": 600,
+          "num_leaves": 31
+        },
+        {
+          "auc": 0.6871342868502217,
+          "learning_rate": 0.05,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 15
+        },
+        {
+          "auc": 0.6853537466667737,
+          "learning_rate": 0.05,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 31
+        },
+        {
+          "auc": 0.6853705603836021,
+          "learning_rate": 0.05,
+          "min_child_samples": 200,
+          "n_estimators": 600,
+          "num_leaves": 15
+        },
+        {
+          "auc": 0.6823177297516546,
+          "learning_rate": 0.05,
+          "min_child_samples": 200,
+          "n_estimators": 600,
+          "num_leaves": 31
+        }
+      ],
+      "without_lendingclub": [
+        {
+          "auc": 0.663458618297404,
+          "learning_rate": 0.02,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 15
+        },
+        {
+          "auc": 0.6654114446122213,
+          "learning_rate": 0.02,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 31
+        },
+        {
+          "auc": 0.6657021842671721,
+          "learning_rate": 0.02,
+          "min_child_samples": 200,
+          "n_estimators": 600,
+          "num_leaves": 15
+        },
+        {
+          "auc": 0.6656899838559404,
+          "learning_rate": 0.02,
+          "min_child_samples": 200,
+          "n_estimators": 600,
+          "num_leaves": 31
+        },
+        {
+          "auc": 0.6653397531404613,
+          "learning_rate": 0.05,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 15
+        },
+        {
+          "auc": 0.6642452401127674,
+          "learning_rate": 0.05,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 31
+        },
+        {
+          "auc": 0.6640484743462057,
+          "learning_rate": 0.05,
+          "min_child_samples": 200,
+          "n_estimators": 600,
+          "num_leaves": 15
+        },
+        {
+          "auc": 0.6613685002088286,
+          "learning_rate": 0.05,
+          "min_child_samples": 200,
+          "n_estimators": 600,
+          "num_leaves": 31
+        }
+      ]
+    }
   }
 }

@@ -1,12 +1,10 @@
-"""Lisha's M3 tests. Delete the pytestmark line when you start on bootstrap.py."""
+"""Tests for bootstrap.py."""
 
 import numpy as np
 import pytest
 from sklearn.metrics import roc_auc_score
 
 from creditreplay.bootstrap import paired_bootstrap_auc_diff
-
-pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="Lisha writes this in M3")
 
 RNG = np.random.default_rng(0)
 Y = RNG.integers(0, 2, 500)
