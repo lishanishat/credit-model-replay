@@ -29,7 +29,7 @@ evaluation:
   other_approval_rates: [0.60, 0.70, 0.90]  # shown as a sensitivity check
   min_approval_rate: 0.50                  # a cutoff may not reject more than half
   cutoff_grid: [0.02, 0.60, 0.005]         # first, last, step (predicted default probability)
-  random_test_size: 0.30                   # the team project used a 70/30 stratified split
+  random_test_size: 0.30                   # 70/30 stratified split
   calibration_folds: 5
 
 bootstrap:

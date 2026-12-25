@@ -90,7 +90,7 @@ def approval(results: dict, path: Path) -> None:
 def reliability(results: dict, path: Path) -> None:
     curves = results["m4_calibration"]["reliability"]
     styles = {
-        "weighted_uncalibrated": ("Class-weighted, uncalibrated (team approach)", ORANGE),
+        "weighted_uncalibrated": ("Class-weighted, uncalibrated", ORANGE),
         "chosen": ("Calibrated", BLUE),
     }
     figure, axes = plt.subplots(figsize=(6.5, 6))

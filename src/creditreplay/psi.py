@@ -1,4 +1,4 @@
-"""Population Stability Index. (written by Lisha, M5)"""
+"""Population Stability Index. Not implemented yet (planned for v2)."""
 
 import numpy as np
 
@@ -17,7 +17,5 @@ def psi(
     - Discrete: one bin per distinct value in either sample.
     - Missing values always get their own bin.
     - Replace an empty share with epsilon.
-
-    Hints: np.quantile, np.unique, np.searchsorted.
     """
-    raise NotImplementedError("Lisha writes this in M5")
+    raise NotImplementedError("PSI is planned for v2")

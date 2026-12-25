@@ -5,15 +5,15 @@ What was done, what was decided and what is still open. All numbers come from
 
 ## Starting point
 
-flit.ai was a 3-person AI4ALL Ignite project: a LightGBM loan-default model on LendingClub data.
-This repo asks what happens after such a model is put to use. No team code is copied here.
+flit.ai was built together by a 3-person AI4ALL Ignite team: a LightGBM loan-default model on
+LendingClub data. This repo is a follow-up with its own code. It asks what happens after such a
+model is put to use.
 
 ## What was built
 
 | Stage | Content |
 |---|---|
 | Setup | Pinned environment, data checksum, tests, CI, `make all` |
-| Earlier repos | Checked the claims of the team repo and the fork against code and data |
 | M1 | Cleaning and audit: which loans have outcomes that can be trusted |
 | M2 | Random split against out-of-time split |
 | M3 | Model against LendingClub's `sub_grade`, with and without LendingClub's own fields |
@@ -54,10 +54,8 @@ This repo asks what happens after such a model is put to use. No team code is co
 - Drift monitoring (PSI) and a retraining backtest. `make backtest` and `psi.py` are placeholders.
 - The Kaggle download path has not been run.
 - No intervals yet for the return differences between policies or for the label-delay results.
-- A table separating the team project's parts from this repo.
 
 ## Related
 
 - [Data audit](AUDIT.md), [features](FEATURES.md)
-- [Earlier fork's README](../earlier-fork/README.md)
-- [Team repo](https://github.com/a-jaa/flit)
+- [flit.ai](https://github.com/a-jaa/flit)

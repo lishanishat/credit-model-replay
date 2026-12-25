@@ -1,11 +1,11 @@
-"""Lisha's M5 tests. Delete the pytestmark line when you start on psi.py."""
+"""PSI tests, expected to fail until psi.py is implemented in v2."""
 
 import numpy as np
 import pytest
 
 from creditreplay.psi import psi
 
-pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="Lisha writes this in M5")
+pytestmark = pytest.mark.xfail(raises=NotImplementedError, reason="PSI is planned for v2")
 
 REFERENCE = np.random.default_rng(0).normal(0, 1, 20_000)
 
