@@ -1,8 +1,17 @@
 # Credit Risk Deployment Replay
 
-A backtest of a LendingClub loan-default model: in one 2015 test window it added a small lift over
-LendingClub's own `sub_grade` within accepted loans, a random split flattered it only slightly, and
-it scored lower when it could learn only from outcomes known at the time.
+**Would a loan default model still work after you launch it?**
+
+I trained one on LendingClub loans from late 2012 to 2014 and tested it on 162K loans from late 2015.
+
+- **It beat LendingClub's own risk grade, but only by a little:** 0.699 against 0.681 AUC.
+- **It got worse when it could only learn from outcomes known at the time:** AUC fell from 0.70 to
+  0.65. It also had far fewer loans to learn from.
+- **Its risk scores became realistic after calibration:** it predicted 14.3% would default, and
+  14.7% did.
+
+AUC measures how well a model ranks risky loans above safe ones: 0.5 is guessing, 1.0 is perfect.
+`sub_grade` is the risk grade LendingClub gave each loan.
 
 ![AUC of the model and of sub_grade](reports/figures/headline_auc.png)
 
@@ -50,7 +59,7 @@ A follow-up to flit.ai, a loan-default project built together by a 3-person AI4A
 | `accepted_2007_to_2018Q4.csv.gz` | 392,582,231 | `55c16f75120f8976…` |
 <!-- results:raw_file:end -->
 
-## M1. Which outcomes can be trusted?
+## Which outcomes can be trusted?
 
 <!-- results:rows:start -->
 | Step | Loans |
@@ -66,7 +75,7 @@ unfinished loans distorts the default rate. Details, queries and charts: [docs/A
 
 ![Default rate by issue month](reports/figures/audit_default_rate.png)
 
-## M2. Random split against out-of-time split
+## Random split against out-of-time split
 
 Both models train on the same number of loans. The two columns below are tested on **different**
 loans with different default rates, so do not subtract them. The fair comparison, on loans neither
@@ -86,7 +95,7 @@ small amount.
 | Brier | 0.1138 (0.1127 to 0.1149) | 0.1181 (0.1167 to 0.1194) |
 <!-- results:splits:end -->
 
-## M3. Against LendingClub's own grade
+## Against LendingClub's own grade
 
 <!-- results:models:start -->
 | Score | AUC (95% interval) | Gini | KS |
@@ -152,7 +161,7 @@ rates show that the pattern does not depend on it.
 | Model without them | Rejected by both | 14,527 | 32.62% | 1.16% | $176,345,800 |
 <!-- results:swaps:end -->
 
-## M4. Calibration and cutoff
+## Calibration and cutoff
 
 Class weighting makes the scores far too high to be read as probabilities. An unweighted model with
 Platt scaling was chosen on the calibration half.
@@ -214,7 +223,7 @@ the data cannot confirm row by row. This is one test window with no intervals.
   and no repayment outcomes.
 - **Label dates are approximate.** There is no charge-off date; the 5-month lag is an assumption.
 - **One test window** (six months of 2015). Drift and retraining policies are not yet studied.
-- **Hindsight in M2 to M4**, as described under Method.
+- **Hindsight labels** in every section except label delay, as described under Method.
 - **Money is simplified:** no time value and no LendingClub investor fee. Returns are not annual.
 - **Small tuning grid,** and the best setting sat at its edge (most trees, fewest leaves).
 - **No protected attributes** are in the data, so this project makes no claim about how outcomes
@@ -229,7 +238,7 @@ make all
 | Command | What it does |
 |---|---|
 | `make data` | Fetch the raw file and verify its checksum |
-| `make audit` | Clean the data and run the M1 audit |
+| `make audit` | Clean the data and run the label audit |
 | `make evaluate` | Choose settings, then score the test window |
 | `make report` | Rebuild the tables and figures from `reports/results.json` |
 | `make test` | Lint and tests on synthetic data |

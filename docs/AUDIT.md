@@ -1,4 +1,4 @@
-# M1 audit: which loan outcomes can we trust?
+# Label audit: which loan outcomes can we trust?
 
 Run it with `make audit`. The queries are in `src/creditreplay/sql/`, and every number below
 comes from the `audit_*` and `row_counts` sections of `reports/results.json` (rounded here).

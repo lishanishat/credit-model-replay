@@ -1,3 +1,3 @@
-"""Placeholder: built in M5-M6."""
+"""Placeholder: planned for v2."""
 
-raise SystemExit("Not built yet: this step arrives in M5-M6.")
+raise SystemExit("Not built yet: this step is planned for v2.")

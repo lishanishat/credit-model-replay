@@ -8,7 +8,7 @@ Every column a model may see, and why it was known when the loan was made.
 ## LendingClub's own risk outputs
 
 Known at origination, so they do not leak the outcome. They are conclusions from LendingClub's
-risk model, though, so the M3 challenger is trained without them.
+risk model, though, so the challenger model is trained without them.
 
 | Feature | Why it is safe |
 |---|---|

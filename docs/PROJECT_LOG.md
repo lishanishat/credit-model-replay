@@ -14,10 +14,10 @@ model is put to use.
 | Stage | Content |
 |---|---|
 | Setup | Pinned environment, data checksum, tests, CI, `make all` |
-| M1 | Cleaning and audit: which loans have outcomes that can be trusted |
-| M2 | Random split against out-of-time split |
-| M3 | Model against LendingClub's `sub_grade`, with and without LendingClub's own fields |
-| M4 | Calibration and cutoff selection |
+| Label audit | Cleaning and audit: which loans have outcomes that can be trusted |
+| Time split | Random split against out-of-time split |
+| Benchmark | Model against LendingClub's `sub_grade`, with and without LendingClub's own fields |
+| Calibration | Calibration and cutoff selection |
 | Label delay | Training on only the outcomes known at the time |
 
 ## Main decisions
@@ -27,7 +27,7 @@ model is put to use.
 | 36-month loans only | Longer loans have fewer finished outcomes |
 | Train Oct 2012 to Dec 2014 | Several features are mostly missing before then |
 | Choices committed before testing | So test results could not steer them |
-| Equal training sizes in M2 | So only the kind of split differs |
+| Equal training sizes for both splits | So only the kind of split differs |
 | 80% approval rate | A convention fixed in advance; 60%, 70% and 90% are also reported |
 | Charge-off known 5 months after last payment | No charge-off date exists; 0 and 8 months are also reported |
 
